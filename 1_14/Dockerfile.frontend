@@ -1,5 +1,7 @@
 FROM ubuntu:latest
 
+ENV REACT_APP_BACKEND_URL=http://127.0.0.1:8080
+
 EXPOSE 5001
 
 WORKDIR /usr/src/app
@@ -13,7 +15,7 @@ RUN npm install
 
 COPY 1_12 .
 
-RUN REACT_APP_BACKEND_URL=http://localhost:8080 npm run build
+RUN npm run build
 
 RUN npm install -g serve
 
